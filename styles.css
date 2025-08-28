@@ -1,0 +1,250 @@
+/* Tema por defecto (dark) */
+:root[data-theme='dark'] {
+  --bg: #0b0c10;
+  --card: #121317;
+  --text: #e9eef3;
+  --muted: #9aa4af;
+  --accent: #4f8cff;
+  --ring: rgba(79, 140, 255, 0.35);
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Tema claro */
+:root[data-theme='light'] {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #0e1116;
+  --muted: #54606c;
+  --accent: #2f6dff;
+  --ring: rgba(47, 109, 255, 0.25);
+  --radius: 18px;
+  --shadow: 0 10px 24px rgba(14, 17, 22, 0.08);
+}
+
+/* Si el usuario NO guardó preferencia, usar preferencia del sistema */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    /* sin preferencia guardada */
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #0e1116;
+    --muted: #54606c;
+    --accent: #2f6dff;
+    --ring: rgba(47, 109, 255, 0.25);
+    --radius: 18px;
+    --shadow: 0 10px 24px rgba(14, 17, 22, 0.08);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  background: radial-gradient(
+      1200px 800px at 50% -10%,
+      rgba(79, 140, 255, 0.15),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+.container {
+  width: min(680px, 92vw);
+  padding: 28px 18px 32px;
+}
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.theme-toggle-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+  background: var(--card);
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-toggle-btn:active {
+  transform: scale(0.97);
+}
+.theme-icon svg {
+  vertical-align: middle;
+  width: 24px;
+  height: 24px;
+}
+
+.logo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-block;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border: 3px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+}
+.title {
+  margin: 14px 0 4px;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.links {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 48px 1fr 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--text);
+  background: linear-gradient(
+    180deg,
+    var(--card),
+    color-mix(in hsl, var(--card) 90%, #000 10%)
+  );
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow);
+  transition: transform 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ring);
+  box-shadow: 0 14px 36px var(--ring), var(--shadow);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: radial-gradient(
+      100% 100% at 30% 20%,
+      rgba(255, 255, 255, 0.18),
+      transparent
+    ),
+    #1a1d24;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.icon svg {
+  fill: currentColor;
+}
+.card-body {
+  display: grid;
+  gap: 2px;
+}
+.card-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.card-desc {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.chevron {
+  font-size: 28px;
+  translate: 0 1px;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 20px;
+  display: grid;
+  place-items: center;
+}
+.theme-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.18s ease, transform 0.12s ease,
+    border-color 0.18s ease;
+}
+.theme-btn:hover {
+  box-shadow: 0 10px 28px var(--ring);
+  border-color: var(--ring);
+}
+.theme-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (min-width: 560px) {
+  .card {
+    padding: 18px 20px;
+  }
+}
+
+/* Colores oficiales de redes */
+@media (max-width: 560px) {
+  .theme-toggle-btn {
+    top: 10px;
+    right: 10px;
+    padding: 6px;
+  }
+  .theme-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+.icon.facebook svg {
+  fill: #1877f2; /* azul Facebook */
+}
+
+.icon.instagram {
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%
+  );
+}
+.icon.instagram svg {
+  fill: white;
+}
+
+.icon.tiktok {
+  background: #000;
+}
+.icon.tiktok svg {
+  fill: #25f4ee; /* turquesa TikTok */
+}
+.icon.tiktok svg path {
+  /* truco para dar un poco de doble color */
+  filter: drop-shadow(1px 1px 0 #fe2c55);
+}

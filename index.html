@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jhonny Restaurant Polleria</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Página simple con enlaces a redes sociales estilo linktree." />
+</head>
+
+<body>
+  <main class="container">
+    <!-- LOGO -->
+    <header class="header">
+      <!-- Reemplaza la ruta del logo por la tuya -->
+      <img src="logo.png" alt="Logo del sitio" class="logo" />
+      <h1 class="title">Jhonny Restaurant Polleria - Tacna</h1>
+      <p class="subtitle">@JhonnyRest • Tacna, Perú</p>
+      <button id="themeToggle" class="theme-btn theme-toggle-btn" type="button" aria-label="Cambiar tema">
+        <span class="theme-icon" aria-hidden="true">
+          <!-- Icono por defecto: sol -->
+          <svg id="icon-sun" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:inline">
+            <circle cx="12" cy="12" r="5" />
+            <g>
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </g>
+          </svg>
+          <!-- Icono luna, oculto por defecto -->
+          <svg id="icon-moon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="display:none">
+            <path d="M21 12.79A9 9 0 0 1 12.21 3a7 7 0 1 0 8.79 9.79z" />
+          </svg>
+        </span>
+      </button>
+    </header>
+
+    <!-- TARJETAS DE ENLACES -->
+    <section class="links" aria-label="Enlaces a redes sociales">
+
+      <!-- Facebook -->
+      <a class="card" href="https://www.facebook.com/JhonnyRestauranPolleriaTacna" target="_blank"
+        rel="noopener noreferrer" data-label="Facebook">
+        <span class="icon facebook" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Facebook">
+            <path d="M13 22v-8h3l1-4h-4V8a1 1 0 0 1 1-1h3V3h-3a5 5 0 0 0-5 5v2H6v4h3v8z" />
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="card-title">Facebook</span>
+          <span class="card-desc">Visítanos en nuestra fanpage</span>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+
+      <!-- Instagram -->
+      <a class="card" href="https://www.instagram.com/jhonnyrestauranttacna" target="_blank" rel="noopener noreferrer"
+        data-label="Instagram">
+        <span class="icon instagram" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Instagram">
+            <path
+              d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5zM17.75 6a1.25 1.25 0 1 1-1.25 1.25A1.25 1.25 0 0 1 17.75 6z" />
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="card-title">Instagram</span>
+          <span class="card-desc">Síguenos para fotos y novedades</span>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+
+      <!-- TikTok -->
+      <a class="card" href="https://www.tiktok.com/@jhonnyrestauranttacna" target="_blank" rel="noopener noreferrer"
+        data-label="TikTok">
+        <span class="icon tiktok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="TikTok">
+            <path
+              d="M12 2c.3 0 .6.2.6.6 0 3.2 2.6 5.8 5.8 5.8.3 0 .6.2.6.6v3c0 .3-.2.6-.6.6-1.7 0-3.4-.5-4.8-1.4v6.8c0 2.7-2.2 4.9-4.9 4.9S4.8 20.7 4.8 18s2.2-4.9 4.9-4.9c.4 0 .7 0 1 .1v3c-.3-.1-.6-.1-.9-.1-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2V2.6c0-.4.2-.6.6-.6z" />
+          </svg>
+        </span>
+        <div class="card-body">
+          <span class="card-title">TikTok</span>
+          <span class="card-desc">Mira nuestros videos</span>
+        </div>
+        <span class="chevron" aria-hidden="true">›</span>
+      </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <!-- Eliminado el botón de modo claro/oscuro del footer -->
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
